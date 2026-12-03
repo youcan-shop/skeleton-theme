@@ -1,0 +1,36 @@
+<div class="page-width stack listing">
+  <h1>{{ 'search.title' | t }}</h1>
+
+  {% paginate search.products by 24 cod %}
+    <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="search-terms">{{ 'search.title' | t }}</label>
+      <input id="search-terms" type="search" name="q" value="{{ terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+      <button class="button" type="submit">{{ 'search.submit' | t }}</button>
+    </form>
+
+    {% if items.size > 0 %}
+      <ul class="grid" role="list">
+        {% for product in items %}
+          <li>{% render 'product-card', product: product %}</li>
+        {% endfor %}
+      </ul>
+      {% render 'pagination', current: current, last: last, previous_page: previous_page, next_page: next_page %}
+    {% elsif terms != blank %}
+      <p>{{ 'search.no_results' | t | replace: '[terms]', terms | escape }}</p>
+    {% endif %}
+  {% endpaginate %}
+</div>
+
+{% stylesheet %}
+  .search-form { display: flex; gap: 0.5rem; max-width: 32rem; }
+  .search-form input { flex: 1; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.search",
+  "templates": ["search"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

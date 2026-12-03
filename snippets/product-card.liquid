@@ -1,0 +1,27 @@
+{% comment %}
+  Renders a product card: image, name and price.
+
+  Accepts:
+  - product: {Object} Product, blank renders a placeholder card
+  - eager: {Boolean} (Optional) Load the image immediately
+
+  Usage:
+  {% render 'product-card', product: product %}
+{% endcomment %}
+
+{%- liquid
+  assign title = product.name
+  if title == blank
+    assign title = 'product.placeholder_title' | t
+  endif
+-%}
+
+<article class="product-card">
+  <a class="product-card__media" href="{{ product.url | default: '#' }}" tabindex="-1" aria-hidden="true">
+    {% render 'image', image: product.preview_image, alt: '', sizes: '(min-width: 750px) 25vw, 50vw', eager: eager %}
+  </a>
+  <a href="{{ product.url | default: '#' }}">{{ title }}</a>
+  {% if product != blank %}
+    {% render 'price', product: product %}
+  {% endif %}
+</article>

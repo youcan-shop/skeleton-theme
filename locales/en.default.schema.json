@@ -1,0 +1,89 @@
+{
+  "names": {
+    "account": "Account",
+    "addresses": "Addresses",
+    "button": "Button",
+    "cart": "Cart",
+    "collection": "Collection",
+    "collection_list": "Collection list",
+    "footer": "Footer",
+    "group": "Group",
+    "header": "Header",
+    "heading": "Heading",
+    "image": "Image",
+    "login": "Login",
+    "not_found": "Page not found",
+    "order": "Order",
+    "page": "Page",
+    "product": "Product",
+    "register": "Register",
+    "reset_password": "Reset password",
+    "search": "Search",
+    "section": "Section",
+    "text": "Text",
+    "thank_you": "Thank you",
+    "upsell": "Upsell",
+    "hello_world": "Hello world"
+  },
+  "settings": {
+    "alignment": "Alignment",
+    "alt_text": "Alt text",
+    "color_scheme": "Color scheme",
+    "direction": "Direction",
+    "gap": "Gap",
+    "heading": "Heading",
+    "html_tag": "HTML tag",
+    "image": "Image",
+    "label": "Label",
+    "link": "Link",
+    "menu": "Menu",
+    "show_account": "Show account link",
+    "style": "Style",
+    "text": "Text",
+    "ratio": "Aspect ratio"
+  },
+  "options": {
+    "center": "Center",
+    "horizontal": "Horizontal",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "start": "Start",
+    "vertical": "Vertical",
+    "square": "Square",
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "wide": "Wide"
+  },
+  "info": {
+    "show_account": "Customer accounts must be enabled in the store settings."
+  },
+  "settings_schema": {
+    "logo": {
+      "name": "Logo",
+      "logo": "Logo",
+      "favicon": "Favicon"
+    },
+    "colors": {
+      "name": "Colors",
+      "background": "Background",
+      "foreground": "Text",
+      "border": "Lines"
+    },
+    "typography": {
+      "name": "Typography",
+      "heading_font": "Heading font",
+      "body_font": "Body font"
+    },
+    "layout": {
+      "name": "Layout",
+      "page_width": "Page width"
+    },
+    "shopping_flow": {
+      "name": "Shopping flow",
+      "flow": "Product page",
+      "cart": "Add to cart",
+      "express_checkout": "Express checkout form",
+      "info": "Express checkout shows the store's checkout fields on the product page. Customers order without a cart."
+    }
+  }
+}

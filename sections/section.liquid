@@ -1,0 +1,45 @@
+{% comment %}
+  A generic container: sellers add theme blocks (group, text, button, image...) to it.
+  Most new sections can start from a copy of this one.
+{% endcomment %}
+
+<div class="color-scheme color-{{ section.settings.color_scheme }}">
+  <div class="page-width stack section-block" data-align="{{ section.settings.alignment }}">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .section-block { padding-block: 3rem; }
+  .section-block[data-align="center"] { align-items: center; text-align: center; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.section",
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:settings.color_scheme", "default": "scheme-1" },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        { "value": "start", "label": "t:options.start" },
+        { "value": "center", "label": "t:options.center" }
+      ],
+      "default": "start"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.section",
+      "blocks": [
+        { "type": "heading" },
+        { "type": "text" },
+        { "type": "button" }
+      ]
+    }
+  ]
+}
+{% endschema %}

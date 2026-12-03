@@ -1,0 +1,9 @@
+# Store-specific: created by `youcan theme init` / `youcan theme dev`
+youcan.theme.json
+.youcan
+
+# Packed themes
+*.zip
+
+node_modules/
+.DS_Store

@@ -1,0 +1,41 @@
+{% comment %}
+  Renders the page title, description, canonical URL and Open Graph tags.
+{% endcomment %}
+
+{%- liquid
+  assign store_title = store.title | default: store.name
+  assign description = store.description | default: store.name
+  assign og_type = 'website'
+  assign og_image = blank
+
+  case template.name
+    when 'product'
+      assign page_title = product.meta.title | default: product.name
+      assign description = product.meta.description | default: product.description | strip_html | strip_newlines | truncate: 160
+      assign og_type = 'product'
+      assign og_image = product.thumbnail
+    when 'collection'
+      assign page_title = category.meta.title | default: category.name
+      assign description = category.meta.description | default: category.description | strip_html | strip_newlines | truncate: 160
+    when 'page'
+      assign page_title = page.name
+    when 'index'
+      assign page_title = blank
+    else
+      assign title_key = 'meta.' | append: template.name
+      assign page_title = title_key | t
+  endcase
+-%}
+
+<title>{% if page_title != blank %}{{ page_title }} - {% endif %}{{ store_title }}</title>
+<meta name="description" content="{{ description | default: store.name | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
+
+<meta property="og:site_name" content="{{ store.name | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ page_title | default: store_title | escape }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:description" content="{{ description | default: store.name | escape }}">
+{%- if og_image != blank %}
+  <meta property="og:image" content="{{ og_image }}">
+{%- endif %}

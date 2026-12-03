@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "order", "settings": {} }
+  },
+  "order": ["main"]
+}

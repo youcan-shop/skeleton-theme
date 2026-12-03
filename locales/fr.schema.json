@@ -1,0 +1,89 @@
+{
+  "names": {
+    "account": "Compte",
+    "addresses": "Adresses",
+    "button": "Bouton",
+    "cart": "Panier",
+    "collection": "Collection",
+    "collection_list": "Liste des collections",
+    "footer": "Pied de page",
+    "group": "Groupe",
+    "header": "En-tête",
+    "heading": "Titre",
+    "image": "Image",
+    "login": "Connexion",
+    "not_found": "Page introuvable",
+    "order": "Commande",
+    "page": "Page",
+    "product": "Produit",
+    "register": "Inscription",
+    "reset_password": "Réinitialiser le mot de passe",
+    "search": "Recherche",
+    "section": "Section",
+    "text": "Texte",
+    "thank_you": "Remerciement",
+    "upsell": "Offre post-achat",
+    "hello_world": "Hello world"
+  },
+  "settings": {
+    "alignment": "Alignement",
+    "alt_text": "Texte alternatif",
+    "color_scheme": "Palette de couleurs",
+    "direction": "Direction",
+    "gap": "Espacement",
+    "heading": "Titre",
+    "html_tag": "Balise HTML",
+    "image": "Image",
+    "label": "Libellé",
+    "link": "Lien",
+    "menu": "Menu",
+    "show_account": "Afficher le lien du compte",
+    "style": "Style",
+    "text": "Texte",
+    "ratio": "Format"
+  },
+  "options": {
+    "center": "Centre",
+    "horizontal": "Horizontal",
+    "primary": "Principal",
+    "secondary": "Secondaire",
+    "start": "Début",
+    "vertical": "Vertical",
+    "square": "Carré",
+    "portrait": "Portrait",
+    "landscape": "Paysage",
+    "wide": "Large"
+  },
+  "info": {
+    "show_account": "Les comptes clients doivent être activés dans les paramètres de la boutique."
+  },
+  "settings_schema": {
+    "logo": {
+      "name": "Logo",
+      "logo": "Logo",
+      "favicon": "Favicon"
+    },
+    "colors": {
+      "name": "Couleurs",
+      "background": "Arrière-plan",
+      "foreground": "Texte",
+      "border": "Lignes"
+    },
+    "typography": {
+      "name": "Typographie",
+      "heading_font": "Police des titres",
+      "body_font": "Police du texte"
+    },
+    "layout": {
+      "name": "Mise en page",
+      "page_width": "Largeur de la page"
+    },
+    "shopping_flow": {
+      "name": "Parcours d'achat",
+      "flow": "Page produit",
+      "cart": "Ajouter au panier",
+      "express_checkout": "Formulaire de commande express",
+      "info": "La commande express affiche les champs de commande de la boutique sur la page produit. Les clients commandent sans panier."
+    }
+  }
+}

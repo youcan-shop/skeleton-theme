@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "hello-world": {
+      "type": "hello-world",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hello-world"
+  ]
+}

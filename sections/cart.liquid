@@ -1,0 +1,118 @@
+{% comment %}
+  The cart page. `assets/theme.js` changes quantities and removes items with youcanjs, then
+  reloads the page. Coupons use the `coupon` and `coupon_remove` forms. Items sold as part of
+  a bundle are listed under `cart.bundles`, not `cart.items`.
+{% endcomment %}
+
+<div class="page-width stack cart">
+  <h1>{{ 'cart.title' | t }}</h1>
+
+  {% if cart.count > 0 %}
+    <cart-items>
+      <ul class="stack" role="list">
+        {% for item in cart.items %}
+          <li class="cart-item">
+            <a class="cart-item__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {% render 'image', image: item.image, alt: '', sizes: '80px' %}
+            </a>
+            <div class="stack">
+              <a href="{{ item.url }}">{{ item.name }}</a>
+              {% unless item.variations == null or item.variations.default %}
+                <small>{% for variation in item.variations %}{{ variation[1] }}{% unless forloop.last %} / {% endunless %}{% endfor %}</small>
+              {% endunless %}
+              <span>{{ item.price | money }}</span>
+            </div>
+            <div class="cart-item__actions">
+              <input
+                type="number"
+                min="0"
+                value="{{ item.quantity }}"
+                aria-label="{{ 'cart.quantity' | t }}"
+                data-quantity
+                data-item="{{ item.id }}"
+                data-variant="{{ item.product_variant_id }}"
+              >
+              <button class="button button--secondary" type="button" data-remove data-item="{{ item.id }}" data-variant="{{ item.product_variant_id }}">
+                {{ 'cart.remove' | t }}
+              </button>
+            </div>
+          </li>
+        {% endfor %}
+
+        {% assign bundle_types = 'single,multi,buyxgety' | split: ',' %}
+        {% for type in bundle_types %}
+          {% for bundle in cart.bundles[type] %}
+            {%- capture item_ids -%}{% for bundle_item in bundle.items %}{{ bundle_item.id }}{% unless forloop.last %},{% endunless %}{% endfor %}{%- endcapture -%}
+            {%- capture variant_ids -%}{% for bundle_item in bundle.items %}{{ bundle_item.product_variant_id }}{% unless forloop.last %},{% endunless %}{% endfor %}{%- endcapture -%}
+            <li class="cart-item">
+              <div class="stack">
+                <strong>{{ bundle.title }}</strong>
+                <small>{% for bundle_item in bundle.items %}{{ bundle_item.quantity }} × {{ bundle_item.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</small>
+              </div>
+              <div class="cart-item__actions">
+                <button class="button button--secondary" type="button" data-remove data-item="{{ item_ids }}" data-variant="{{ variant_ids }}">
+                  {{ 'cart.remove' | t }}
+                </button>
+              </div>
+            </li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </cart-items>
+
+    {% if cart.coupon %}
+      {% form 'coupon_remove' %}
+        <span>{{ 'cart.coupon' | t }}: {{ cart.coupon.code }}</span>
+        <button class="button button--secondary" type="submit">{{ 'cart.remove' | t }}</button>
+      {% endform %}
+    {% else %}
+      {% form 'coupon', class: 'cart__coupon' %}
+        {% render 'form-errors', form: form %}
+        <label class="visually-hidden" for="coupon">{{ 'cart.coupon' | t }}</label>
+        <input id="coupon" type="text" name="coupon" placeholder="{{ 'cart.coupon' | t }}" required>
+        <button class="button button--secondary" type="submit">{{ 'cart.apply' | t }}</button>
+      {% endform %}
+    {% endif %}
+
+    <dl class="cart__totals">
+      <dt>{{ 'cart.subtotal' | t }}</dt>
+      <dd>{{ cart.sub_total | default: 0 | money }}</dd>
+      <dt>{{ 'cart.total' | t }}</dt>
+      <dd>{{ cart.discounted_sub_total | default: cart.sub_total | default: 0 | money }}</dd>
+    </dl>
+
+    <a class="button" href="{{ cart.cart_submit_url }}">{{ 'cart.checkout' | t }}</a>
+  {% else %}
+    <p>{{ 'cart.empty' | t }}</p>
+    <a class="button" href="{{ routes.collections_url }}">{{ 'cart.continue_shopping' | t }}</a>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .cart { padding-block: 2rem; }
+  .cart-item {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    padding-block-end: 1rem;
+    border-block-end: 1px solid var(--color-border);
+  }
+  .cart-item:not(:has(.cart-item__media)) { grid-template-columns: minmax(0, 1fr) auto; }
+  .cart-item__media img, .cart-item__media svg { width: 80px; height: 80px; object-fit: cover; }
+  .cart-item__actions { display: flex; gap: 0.5rem; }
+  .cart-item__actions input { width: 4.5rem; }
+  .cart__coupon { display: flex; gap: 0.5rem; }
+  .cart__totals { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; font-variant-numeric: tabular-nums; }
+  .cart-item { font-variant-numeric: tabular-nums; }
+  .cart__totals dt:last-of-type, .cart__totals dd:last-of-type { font-weight: 600; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.cart",
+  "templates": ["cart"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

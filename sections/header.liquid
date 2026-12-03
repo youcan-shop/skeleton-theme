@@ -1,0 +1,134 @@
+{%- assign menu = section.settings.menu -%}
+
+<div class="header page-width">
+  <a class="header__logo" href="{{ routes.root_url }}">
+    {% if settings.logo != blank %}
+      {{ settings.logo | image_url: width: 300 | image_tag: alt: store.name, widths: '150, 300', sizes: '150px', loading: 'eager' }}
+    {% else %}
+      <span class="logo-text">{{ store.name }}</span>
+    {% endif %}
+  </a>
+
+  {% if menu.links.size > 0 %}
+    <nav aria-label="{{ 'header.menu' | t }}">
+      <ul class="header__menu" role="list">
+        {% for link in menu.links %}
+          <li>
+            {% if link.links.size > 0 %}
+              <details class="header__dropdown">
+                <summary>{{ link.title | escape }}</summary>
+                <ul role="list">
+                  {% for child in link.links %}
+                    <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+              </details>
+            {% else %}
+              <a href="{{ link.url }}">{{ link.title | escape }}</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+
+  <div class="header__actions">
+    {% if localization.available_languages.size > 1 %}
+      {% form 'localization' %}
+        <label class="visually-hidden" for="language-{{ section.id }}">{{ 'header.language' | t }}</label>
+        <select id="language-{{ section.id }}" name="language_code" onchange="this.form.requestSubmit()">
+          {% for language in localization.available_languages %}
+            <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+              {{ language.endonym_name | capitalize }}
+            </option>
+          {% endfor %}
+        </select>
+        <noscript><button type="submit">{{ 'header.change_language' | t }}</button></noscript>
+      {% endform %}
+    {% endif %}
+    <a href="{{ routes.search_url }}">{{ 'header.search' | t }}</a>
+    {% if section.settings.show_account %}
+      <a href="{{ routes.account_url }}">
+        {%- if customer %}{{ 'header.account' | t }}{% else %}{{ 'header.login' | t }}{% endif -%}
+      </a>
+    {% endif %}
+    <a class="button button--sm" href="{{ routes.cart_url }}">
+      {{ 'header.cart' | t }}
+      <span class="header__count">{{ cart.count | default: 0 }}</span>
+    </a>
+  </div>
+</div>
+
+{% stylesheet %}
+  .header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .header-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--color-background) 90%, transparent);
+    border-block-end: 1px solid var(--color-border);
+    backdrop-filter: blur(12px);
+  }
+  .header__logo { margin-inline-end: 1rem; font-size: 1rem; font-weight: 500; text-decoration: none; }
+  .header__logo img { width: 112px; height: 2rem; object-fit: contain; object-position: left center; }
+  [dir="rtl"] .header__logo img { object-position: right center; }
+  .header nav { flex: 1; }
+  .header__menu, .header__actions { display: flex; align-items: center; gap: 0.5rem; }
+  .header__menu a, .header__actions > a:not(.button), .header__dropdown summary {
+    display: block;
+    padding: 0.375rem 0.5rem;
+    line-height: 1.25rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--duration) var(--ease);
+  }
+  .header__menu a:hover, .header__actions > a:not(.button):hover, .header__dropdown summary:hover { color: var(--color-foreground); }
+  .header__actions .button { margin-inline-start: 0.5rem; }
+  .header__count { font-variant-numeric: tabular-nums; opacity: 0.6; }
+  .header select { width: auto; min-height: 2rem; padding-block: 0.25rem; font-size: 0.875rem; border-color: transparent; }
+  .header__dropdown { position: relative; }
+  .header__dropdown summary { list-style: none; }
+  .header__dropdown summary::-webkit-details-marker { display: none; }
+  .header__dropdown ul {
+    position: absolute;
+    inset-inline-start: 0;
+    z-index: 2;
+    display: grid;
+    min-width: 13rem;
+    margin-block-start: 0.75rem;
+    padding: 0.375rem;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 16px 32px -16px color-mix(in srgb, var(--color-foreground) 20%, transparent);
+    animation: blur-up 200ms var(--ease);
+  }
+  .header__dropdown ul a:hover { background: var(--color-hover); }
+  @media (max-width: 749px) {
+    .header { flex-wrap: wrap; height: auto; padding-block: 0.75rem; }
+    .header nav { order: 3; flex-basis: 100%; overflow-x: auto; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.header",
+  "tag": "header",
+  "class": "header-wrapper bleed-bottom",
+  "limit": 1,
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "t:settings.menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_account", "label": "t:settings.show_account", "default": true },
+    { "type": "paragraph", "content": "t:info.show_account" }
+  ]
+}
+{% endschema %}

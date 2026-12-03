@@ -1,0 +1,39 @@
+<div class="page-width stack account">
+  <h1>{{ 'account.register.title' | t }}</h1>
+
+  {% form 'create_customer', class: 'stack' %}
+    {% render 'form-errors', form: form %}
+    <label class="field">
+      <span>{{ 'account.address.first_name' | t }}</span>
+      <input type="text" name="first_name" value="{{ form.first_name | escape }}" autocomplete="given-name">
+    </label>
+    <label class="field">
+      <span>{{ 'account.address.last_name' | t }}</span>
+      <input type="text" name="last_name" value="{{ form.last_name | escape }}" autocomplete="family-name">
+    </label>
+    <label class="field">
+      <span>{{ 'account.email' | t }}</span>
+      <input type="email" name="email" value="{{ form.email | escape }}" autocomplete="email" required>
+    </label>
+    <label class="field">
+      <span>{{ 'account.password' | t }}</span>
+      <input type="password" name="password" minlength="6" maxlength="72" autocomplete="new-password" required>
+    </label>
+    <label class="field">
+      <span>{{ 'account.password_confirmation' | t }}</span>
+      <input type="password" name="password_confirmation" minlength="6" maxlength="72" autocomplete="new-password" required>
+    </label>
+    <button class="button" type="submit">{{ 'account.register.submit' | t }}</button>
+  {% endform %}
+
+  <a href="{{ routes.account_login_url }}">{{ 'account.register.login' | t }}</a>
+</div>
+
+{% schema %}
+{
+  "name": "t:names.register",
+  "templates": ["customer-register"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,113 @@
+{% comment %}
+  Menu links with children become a column with a heading. The others share the first column.
+{% endcomment %}
+
+{%- assign menu = section.settings.menu -%}
+
+<div class="footer bleed-top">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <a class="footer__logo" href="{{ routes.root_url }}">
+        {% if settings.logo != blank %}
+          {{ settings.logo | image_url: width: 240 | image_tag: alt: store.name, widths: '120, 240', sizes: '120px', loading: 'lazy' }}
+        {% else %}
+          <span class="logo-text">{{ store.name }}</span>
+        {% endif %}
+      </a>
+      {% if section.settings.text != blank %}
+        <p class="footer__text">{{ section.settings.text | escape }}</p>
+      {% endif %}
+    </div>
+
+    {% if menu.links.size > 0 %}
+      <nav class="footer__menu" aria-label="{{ 'footer.menu' | t }}">
+        {% capture flat %}
+          {% for link in menu.links %}
+            {% if link.links.size == 0 %}
+              <li><a href="{{ link.url }}"><span>{{ link.title | escape }}</span></a></li>
+            {% endif %}
+          {% endfor %}
+        {% endcapture %}
+        {% if flat contains '<li>' %}
+          <div class="footer__column">
+            <ul role="list">{{ flat }}</ul>
+          </div>
+        {% endif %}
+
+        {% for link in menu.links %}
+          {% if link.links.size > 0 %}
+            <div class="footer__column">
+              <p class="footer__heading">{{ link.title | escape }}</p>
+              <ul role="list">
+                {% for child in link.links %}
+                  <li><a href="{{ child.url }}"><span>{{ child.title | escape }}</span></a></li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+  </div>
+
+  <p class="footer__copyright">&copy; {{ 'now' | date: '%Y' }} YouCan</p>
+</div>
+
+{% stylesheet %}
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    padding: 2rem var(--gutter);
+    border-block-start: 1px solid var(--color-border);
+  }
+  .footer__top { display: flex; flex-direction: column; gap: 2.5rem; }
+  @media (min-width: 990px) {
+    .footer__top { display: grid; grid-template-columns: 13rem minmax(0, 1fr); }
+  }
+  .footer__brand { display: flex; flex-direction: column; gap: 0.875rem; }
+  .footer__logo {
+    align-self: flex-start;
+    font-weight: 500;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color var(--duration) var(--ease);
+  }
+  .footer__logo:hover { color: var(--color-foreground); }
+  .footer__logo img { width: 96px; height: 1.75rem; object-fit: contain; object-position: left center; }
+  [dir="rtl"] .footer__logo img { object-position: right center; }
+  .footer__text { font-size: 0.875rem; color: var(--color-subtle); text-wrap: pretty; }
+  .footer__menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+  @media (min-width: 750px) {
+    .footer__menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .footer__column { display: flex; flex-direction: column; gap: 1rem; }
+  .footer__heading { display: flex; align-items: center; height: 1.5rem; font-size: 0.875rem; font-weight: 500; }
+  .footer__column a {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 2rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color var(--duration) var(--ease);
+  }
+  .footer__column a:hover { color: var(--color-foreground); }
+  .footer__column a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .footer__copyright { font-size: 0.8125rem; color: var(--color-subtle); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.footer",
+  "tag": "footer",
+  "limit": 1,
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "t:settings.menu", "default": "footer-about" },
+    { "type": "textarea", "id": "text", "label": "t:settings.text" }
+  ]
+}
+{% endschema %}

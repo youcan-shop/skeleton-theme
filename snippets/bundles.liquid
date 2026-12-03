@@ -1,0 +1,58 @@
+{% comment %}
+  Lists the bundles of a product (single, multi and buy X get Y) as radio options.
+  The first option buys the product alone. `assets/theme.js` buys the selected bundle
+  with youcanjs, in the cart or with express checkout.
+
+  Accepts:
+  - product: {Object} The product
+
+  Usage:
+  {% render 'bundles', product: product %}
+{% endcomment %}
+
+{%- liquid
+  assign bundle_types = 'single,multi,buyxgety' | split: ','
+  assign bundle_count = 0
+  for type in bundle_types
+    assign bundle_count = bundle_count | plus: product.bundles[type].size
+  endfor
+-%}
+
+{% if bundle_count > 0 %}
+  <fieldset class="bundles">
+    <legend class="label">{{ 'product.bundles.title' | t }}</legend>
+
+    <label class="bundle">
+      <input type="radio" name="bundle" value="" checked data-bundle>
+      <span class="bundle__title">{{ 'product.bundles.none' | t }}</span>
+    </label>
+
+    {% for type in bundle_types %}
+      {% for bundle in product.bundles[type] %}
+        <label class="bundle">
+          <input type="radio" name="bundle" value="{{ bundle.id }}" data-bundle>
+          <span class="bundle__body">
+            <span class="bundle__title">
+              {{ bundle.title }}
+              {% if bundle.saving_percentage > 0 %}
+                <span class="bundle__save">{{ 'product.bundles.save' | t | replace: '[percentage]', bundle.saving_percentage }}</span>
+              {% endif %}
+            </span>
+            {% for item in bundle.bundle_products %}
+              {%- assign variations = item.selected_variant.variations -%}
+              <small class="bundle__item">
+                {{ item.quantity | default: 1 }} × {{ item.product.name | default: product.name }}
+                {%- unless variations == null or variations.default %} ({% for variation in variations %}{{ variation[1] }}{% unless forloop.last %}, {% endunless %}{% endfor %}){% endunless -%}
+                {%- if type == 'buyxgety' and item.discount_value %} · {{ 'product.bundles.free' | t }}{% endif -%}
+              </small>
+            {% endfor %}
+          </span>
+          <span class="price">
+            {% if bundle.compare_price > bundle.total_price %}<s>{{ bundle.compare_price | money }}</s>{% endif %}
+            <span>{{ bundle.total_price | money }}</span>
+          </span>
+        </label>
+      {% endfor %}
+    {% endfor %}
+  </fieldset>
+{% endif %}

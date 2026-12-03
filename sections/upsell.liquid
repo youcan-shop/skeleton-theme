@@ -1,0 +1,45 @@
+{% comment %}
+  Post-purchase upsell, shown after checkout when the store has an active upsell.
+  `assets/theme.js` sends the answer with youcanjs, then reloads: the next upsell or the
+  thank you page follows.
+{% endcomment %}
+
+{%- capture offers -%}
+  {
+  {%- for offer in upsell.products -%}
+    "{{ offer.id }}": "{{ offer.variants[0].id }}"{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  }
+{%- endcapture -%}
+
+<upsell-offer class="page-width stack upsell" data-upsell-id="{{ upsell.id }}" data-order-id="{{ order.id }}">
+  <script type="application/json" data-offers>{{ offers | strip_newlines | strip }}</script>
+
+  <h1>{{ 'upsell.title' | t }}</h1>
+  {% if upsell.description %}
+    <div class="rte">{{ upsell.description }}</div>
+  {% endif %}
+
+  <div class="upsell__actions">
+    <button class="button" type="button" value="yes">{{ upsell.actions.btn_yes.title }}</button>
+    <button class="button button--secondary" type="button" value="no">{{ upsell.actions.btn_no.title }}</button>
+  </div>
+
+  {% if upsell.footer %}
+    <div class="rte">{{ upsell.footer }}</div>
+  {% endif %}
+</upsell-offer>
+
+{% stylesheet %}
+  .upsell { max-width: 40rem; padding-block: 3rem; }
+  .upsell__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.upsell",
+  "templates": ["upsell"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

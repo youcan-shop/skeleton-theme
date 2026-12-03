@@ -1,0 +1,30 @@
+<!doctype html>
+{%- liquid
+  assign lang = request.locale.iso_code | default: store.store_locale.iso_code | default: 'en'
+  assign direction = 'ltr'
+  if lang == 'ar'
+    assign direction = 'rtl'
+  endif
+-%}
+<html lang="{{ lang }}" dir="{{ direction }}">
+  <head>
+    {% render 'head' %}
+    {{ content_for_header }}
+  </head>
+
+  <body>
+    <a class="skip-link button" href="#main">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    <div class="frame">
+      {% sections 'header-group' %}
+
+      <main id="main" tabindex="-1">
+        {{ content_for_layout }}
+      </main>
+
+      {% sections 'footer-group' %}
+    </div>
+
+    {{ content_for_footer }}
+  </body>
+</html>

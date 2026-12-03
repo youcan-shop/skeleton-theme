@@ -1,0 +1,50 @@
+<div class="page-width stack account">
+  <h1>{{ 'account.title' | t }}</h1>
+
+  <nav class="account__nav">
+    <a href="{{ routes.account_addresses_url }}">{{ 'account.addresses' | t }} ({{ customer.addresses_count | default: 0 }})</a>
+    <a href="{{ routes.account_logout_url }}">{{ 'account.logout' | t }}</a>
+  </nav>
+
+  <h2>{{ 'account.orders' | t }}</h2>
+  {% paginate customer.orders by 10 %}
+    {% if customer.orders.size > 0 %}
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'account.order.number' | t }}</th>
+            <th scope="col">{{ 'account.order.date' | t }}</th>
+            <th scope="col">{{ 'cart.total' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in customer.orders %}
+            <tr>
+              <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+              <td>{{ order.created_at | date: '%d/%m/%Y' }}</td>
+              <td>{{ order.total | money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if paginate.pages > 1 %}
+        <nav class="pagination" aria-label="{{ 'accessibility.pagination' | t }}">
+          {% if paginate.previous %}<a href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{% endif %}
+          <span>{{ 'general.page_of' | t | replace: '[current]', paginate.current_page | replace: '[last]', paginate.pages }}</span>
+          {% if paginate.next %}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <p>{{ 'account.no_orders' | t }}</p>
+    {% endif %}
+  {% endpaginate %}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.account",
+  "templates": ["customer-account"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

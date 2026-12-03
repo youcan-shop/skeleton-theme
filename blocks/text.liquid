@@ -1,0 +1,18 @@
+{% if block.settings.text != blank %}
+  <div class="rte" {{ block.youcan_attributes }}>{{ block.settings.text }}</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:names.text",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "<p>Share information about your brand with your customers.</p>"
+    }
+  ],
+  "presets": [{ "name": "t:names.text" }]
+}
+{% endschema %}

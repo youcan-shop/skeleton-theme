@@ -1,0 +1,43 @@
+{% comment %}
+  Renders one select per product option. `assets/theme.js` matches the selected values against
+  `variant.variations` to find the variant.
+
+  Every option type (textual_buttons, radio_buttons, dropdown, color_base_buttons,
+  image_based_buttons, upload_image_zone) is a plain select here: restyle them as swatches
+  or pills. Color and image values are objects ({ value, preview }), the others are strings.
+  The selects have no `name`, so they are not posted with the express checkout form.
+
+  Accepts:
+  - product: {Object} Product
+
+  Usage:
+  {% render 'variant-picker', product: product %}
+{% endcomment %}
+
+{%- assign selected_variant = product.selected_or_first_available_variant -%}
+
+{% for option in product.options %}
+  {%- liquid
+    assign selected = ''
+    for variation in selected_variant.variations
+      if variation[0] == option.name
+        assign selected = variation[1]
+      endif
+    endfor
+  -%}
+
+  {% if option.type == 'upload_image_zone' %}
+    {% comment %} Variants store this option as "upload-zone". Uploading the image is not implemented in the skeleton. {% endcomment %}
+    <input type="hidden" value="upload-zone" data-option="{{ option.name | escape }}">
+  {% else %}
+    <label class="field">
+      <span>{{ option.name }}</span>
+      <select data-option="{{ option.name | escape }}">
+        {% for value in option.values %}
+          {% assign option_value = value.value | default: value %}
+          <option value="{{ option_value | escape }}" {% if option_value == selected %}selected{% endif %}>{{ option_value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  {% endif %}
+{% endfor %}

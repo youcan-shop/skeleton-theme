@@ -1,0 +1,176 @@
+{
+  "general": {
+    "error": "Une erreur est survenue. Veuillez réessayer.",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "page_of": "Page [current] sur [last]"
+  },
+  "accessibility": {
+    "skip_to_content": "Aller au contenu",
+    "pagination": "Pagination"
+  },
+  "meta": {
+    "404": "Page introuvable",
+    "cart": "Panier",
+    "customer-account": "Compte",
+    "customer-addresses": "Adresses",
+    "customer-login": "Connexion",
+    "customer-order": "Commande",
+    "customer-register": "Créer un compte",
+    "customer-reset-password": "Réinitialiser le mot de passe",
+    "list-collections": "Collections",
+    "search": "Recherche",
+    "thankyou": "Merci",
+    "upsell": "Offre spéciale"
+  },
+  "header": {
+    "menu": "Menu principal",
+    "search": "Recherche",
+    "account": "Compte",
+    "login": "Connexion",
+    "cart": "Panier",
+    "language": "Langue",
+    "change_language": "Changer"
+  },
+  "product": {
+    "add_to_cart": "Ajouter au panier",
+    "place_order": "Commander",
+    "sold_out": "Épuisé",
+    "unavailable": "Indisponible",
+    "quantity": "Quantité",
+    "placeholder_title": "Nom du produit",
+    "bundles": {
+      "title": "Packs",
+      "none": "Ce produit seul",
+      "save": "Économisez [percentage] %",
+      "free": "Gratuit"
+    }
+  },
+  "cart": {
+    "title": "Panier",
+    "empty": "Votre panier est vide.",
+    "continue_shopping": "Continuer vos achats",
+    "quantity": "Quantité",
+    "remove": "Supprimer",
+    "coupon": "Code de réduction",
+    "apply": "Appliquer",
+    "subtotal": "Sous-total",
+    "total": "Total",
+    "checkout": "Passer la commande"
+  },
+  "collections": {
+    "title": "Collections",
+    "empty": "Aucun produit trouvé."
+  },
+  "search": {
+    "title": "Recherche",
+    "placeholder": "Rechercher des produits",
+    "submit": "Rechercher",
+    "no_results": "Aucun résultat pour « [terms] »."
+  },
+  "contact": {
+    "email": "E-mail",
+    "subject": "Objet",
+    "message": "Message",
+    "send": "Envoyer",
+    "success": "Merci pour votre message. Nous vous répondrons bientôt."
+  },
+  "not_found": {
+    "title": "Page introuvable",
+    "text": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "button": "Retour à l'accueil"
+  },
+  "thank_you": {
+    "title": "Merci pour votre commande",
+    "text": "Nous avons bien reçu votre commande et vous contacterons pour la confirmer.",
+    "payment_method": "Moyen de paiement",
+    "cash_on_delivery": "Paiement à la livraison",
+    "custom_payment": "Paiement personnalisé",
+    "shipping": "Livraison",
+    "free": "Gratuite"
+  },
+  "upsell": {
+    "title": "Une offre spéciale pour vous"
+  },
+  "account": {
+    "title": "Compte",
+    "back": "Retour au compte",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "password_confirmation": "Confirmer le mot de passe",
+    "save": "Enregistrer",
+    "logout": "Déconnexion",
+    "orders": "Commandes",
+    "no_orders": "Vous n'avez pas encore passé de commande.",
+    "addresses": "Adresses",
+    "login": {
+      "title": "Connexion",
+      "submit": "Se connecter",
+      "forgot": "Mot de passe oublié ?",
+      "create": "Créer un compte"
+    },
+    "recover": {
+      "title": "Réinitialiser votre mot de passe",
+      "submit": "Envoyer le lien",
+      "success": "Nous vous avons envoyé un e-mail avec un lien pour réinitialiser votre mot de passe.",
+      "back": "Retour à la connexion"
+    },
+    "register": {
+      "title": "Créer un compte",
+      "submit": "Créer un compte",
+      "login": "Vous avez déjà un compte ? Connectez-vous"
+    },
+    "reset": {
+      "title": "Réinitialiser le mot de passe",
+      "submit": "Réinitialiser le mot de passe",
+      "open_email_link": "Ouvrez le lien de l'e-mail de réinitialisation pour choisir un nouveau mot de passe."
+    },
+    "order": {
+      "title": "Commande [name]",
+      "number": "Commande",
+      "date": "Date",
+      "shipping_address": "Adresse de livraison"
+    },
+    "address": {
+      "add": "Ajouter une adresse",
+      "edit": "Modifier",
+      "default": "Adresse par défaut",
+      "set_default": "Définir comme adresse par défaut",
+      "first_name": "Prénom",
+      "last_name": "Nom",
+      "phone": "Téléphone",
+      "address1": "Adresse",
+      "address2": "Appartement, étage, etc.",
+      "city": "Ville",
+      "region": "Région",
+      "country": "Pays",
+      "zip": "Code postal"
+    }
+  },
+  "hello_world": {
+    "step_dev": "Prévisualiser vos modifications",
+    "step_edit": "Remplacer cette page",
+    "step_check": "Vérifier les erreurs",
+    "docs": "Lire la documentation",
+    "cli": "Commandes CLI",
+    "visual_label": "Trois briques empilées : le layout, les sections et les blocs d'un thème YouCan.",
+    "cards": {
+      "architecture": {
+        "title": "Architecture d'un thème",
+        "text": "Comment les layouts, templates, sections, blocs et snippets s'assemblent dans un thème YouCan."
+      },
+      "liquid": {
+        "title": "Référence Liquid",
+        "text": "Tous les objets, tags et filtres disponibles, de product et cart à paginate et content_for."
+      },
+      "best_practices": {
+        "title": "Bonnes pratiques",
+        "text": "Créez des thèmes rapides et accessibles, faciles à personnaliser dans l'éditeur de thème."
+      }
+    },
+    "terminal_label": "Commandes pour commencer"
+  },
+  "footer": {
+    "menu": "Menu du pied de page"
+  }
+}

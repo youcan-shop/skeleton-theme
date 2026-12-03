@@ -1,0 +1,23 @@
+{% comment %}
+  Renders the price of a product's selected variant, with its compare-at price when on sale.
+  `assets/theme.js` updates the `data-price` and `data-compare-price` elements when the variant changes.
+
+  Accepts:
+  - product: {Object} Product
+
+  Usage:
+  {% render 'price', product: product %}
+{% endcomment %}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign price = variant.price | default: product.price | default: 0
+  assign compare_at_price = variant.compare_at_price | default: product.compare_at_price
+-%}
+
+<p class="price">
+  <span data-price>{{ price | money }}</span>
+  <s data-compare-price {% unless compare_at_price > price %}hidden{% endunless %}>
+    {%- if compare_at_price > price %}{{ compare_at_price | money }}{% endif -%}
+  </s>
+</p>

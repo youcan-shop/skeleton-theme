@@ -1,0 +1,32 @@
+{% comment %}
+  A collection page. On YouCan the collection object is `category`, and `paginate` needs its id.
+{% endcomment %}
+
+<div class="page-width stack listing">
+  {% paginate collection.products by 24 cod, category_id: category.id %}
+    <h1>{{ category.name }}</h1>
+    {% if category.description != blank %}
+      <div class="rte">{{ category.description }}</div>
+    {% endif %}
+
+    {% if items.size > 0 %}
+      <ul class="grid" role="list">
+        {% for product in items %}
+          <li>{% render 'product-card', product: product, eager: forloop.first %}</li>
+        {% endfor %}
+      </ul>
+      {% render 'pagination', current: current, last: last, previous_page: previous_page, next_page: next_page %}
+    {% else %}
+      <p>{{ 'collections.empty' | t }}</p>
+    {% endif %}
+  {% endpaginate %}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.collection",
+  "templates": ["collection"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

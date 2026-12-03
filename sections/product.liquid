@@ -1,0 +1,120 @@
+{% comment %}
+  The product page. Two shopping flows (Theme settings > Shopping flow):
+  - cart: `assets/theme.js` adds the variant with youcanjs, then opens the cart.
+  - express_checkout: the `express_checkout` form posts the order with the store's checkout
+    fields, without a cart. It works without JavaScript.
+  Bundles (snippets/bundles.liquid) are bought with youcanjs in both flows.
+{% endcomment %}
+
+{%- assign variant = product.selected_or_first_available_variant -%}
+
+<product-form class="product page-width">
+  <script type="application/json" data-variants>{{ product.variants | json }}</script>
+
+  <div class="product__media">
+    {% if product.images.size > 0 %}
+      {% for image in product.images %}
+        {% render 'image', image: image, alt: product.name, sizes: '(min-width: 750px) 50vw, 100vw', eager: forloop.first %}
+      {% endfor %}
+    {% else %}
+      {% render 'image', image: blank %}
+    {% endif %}
+  </div>
+
+  <div class="product__info stack">
+    <h1>{{ product.name }}</h1>
+    {% render 'price', product: product %}
+
+    {% render 'bundles', product: product %}
+
+    {%- capture buy_fields -%}
+      <fieldset class="stack" data-product-fields>
+        {% render 'variant-picker', product: product %}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        <label class="field">
+          <span>{{ 'product.quantity' | t }}</span>
+          <input type="number" name="quantity" value="1" min="1">
+        </label>
+      </fieldset>
+    {%- endcapture -%}
+
+    {%- liquid
+      if settings.shopping_flow == 'express_checkout'
+        assign buy_label = 'product.place_order' | t
+      else
+        assign buy_label = 'product.add_to_cart' | t
+      endif
+    -%}
+
+    {%- capture buy_button -%}
+      <button class="button" type="submit" data-buy-button data-label="{{ buy_label | escape }}" {% unless variant.available %}disabled{% endunless %}>
+        {%- if variant.available %}{{ buy_label }}{% else %}{{ 'product.sold_out' | t }}{% endif -%}
+      </button>
+      <p class="toast" role="alert" data-form-error hidden></p>
+    {%- endcapture -%}
+
+    {% if settings.shopping_flow == 'express_checkout' %}
+      {% form 'express_checkout', product, class: 'stack' %}
+        {% render 'form-errors', form: form %}
+        {{ buy_fields }}
+        {% render 'checkout-fields', form: form %}
+        {{ buy_button }}
+      {% endform %}
+    {% else %}
+      <form class="stack" data-cart-form>
+        {{ buy_fields }}
+        {{ buy_button }}
+      </form>
+    {% endif %}
+
+    <div class="rte">{{ product.description }}</div>
+
+    {% content_for 'blocks' %}
+  </div>
+</product-form>
+
+{% stylesheet %}
+  .bundles { display: grid; gap: 0.5rem; padding: 0; border: 0; }
+  .bundles legend { margin-block-end: 0.5rem; }
+  .bundle {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    border: 1px solid var(--color-hairline);
+    transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+  }
+  .bundle:hover { background: var(--color-surface); }
+  .bundle:has(:checked) { border-color: var(--color-foreground); }
+  .bundle input { margin-block-start: 0.25rem; }
+  .bundle__body { display: grid; flex: 1; gap: 0.125rem; }
+  .bundle__title { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-weight: 500; }
+  .bundle__save { padding: 0.125rem 0.375rem; font-family: var(--font-mono-family); font-size: 0.75rem; border: 1px solid var(--color-hairline); }
+  .bundle__item { color: var(--color-muted); }
+  .bundle .price { flex-direction: column; gap: 0; align-items: flex-end; font-size: 0.875rem; }
+  .product { display: grid; gap: 2rem; padding-block: 2rem; }
+  .product__media { display: grid; gap: 1rem; }
+  /* Square boxes reserve the space before images load; `contain` shows the whole photo. */
+  .product__media img, .product__media svg {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: var(--color-surface);
+  }
+  @media (min-width: 750px) {
+    .product { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    .product__info { position: sticky; top: 6rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.product",
+  "templates": ["product"],
+  "limit": 1,
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "settings": []
+}
+{% endschema %}

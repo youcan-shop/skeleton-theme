@@ -1,0 +1,30 @@
+{% if block.settings.label != blank %}
+  <a
+    class="button{% if block.settings.style == 'secondary' %} button--secondary{% endif %}"
+    href="{{ block.settings.link | default: '#' }}"
+    {{ block.youcan_attributes }}
+  >
+    {{- block.settings.label | escape -}}
+  </a>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:names.button",
+  "settings": [
+    { "type": "text", "id": "label", "label": "t:settings.label", "default": "Shop now" },
+    { "type": "url", "id": "link", "label": "t:settings.link" },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:settings.style",
+      "options": [
+        { "value": "primary", "label": "t:options.primary" },
+        { "value": "secondary", "label": "t:options.secondary" }
+      ],
+      "default": "primary"
+    }
+  ],
+  "presets": [{ "name": "t:names.button" }]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+{% comment %}
+  Renders a responsive image with `image_url` and `image_tag`, or a placeholder when the image is blank.
+
+  Accepts:
+  - image: {Object|String} Image object or URL
+  - alt: {String} (Optional) Alt text
+  - sizes: {String} (Optional) sizes attribute, defaults to 100vw
+  - eager: {Boolean} (Optional) Load immediately, for images above the fold
+  - placeholder: {String} (Optional) Placeholder name (product-1, collection-1, hero-1...)
+
+  Usage:
+  {% render 'image', image: product.preview_image, alt: product.name, sizes: '50vw' %}
+{% endcomment %}
+
+{%- if image != blank -%}
+  {%- liquid
+    assign sizes = sizes | default: '100vw'
+    assign loading = 'lazy'
+    if eager
+      assign loading = 'eager'
+    endif
+  -%}
+  {{
+    image
+    | image_url: width: 1600
+    | image_tag: alt: alt, sizes: sizes, widths: '360, 540, 720, 1080, 1600', loading: loading
+  }}
+{%- else -%}
+  {{ placeholder | default: 'product-1' | placeholder_svg_tag: 'placeholder' }}
+{%- endif -%}

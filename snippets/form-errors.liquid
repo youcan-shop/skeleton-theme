@@ -1,0 +1,13 @@
+{% comment %}
+  Renders the errors of a form after a failed post.
+
+  Accepts:
+  - form: {Object} The form object, inside a form tag
+
+  Usage:
+  {% render 'form-errors', form: form %}
+{% endcomment %}
+
+{% if form.errors %}
+  <div class="alert" role="alert">{{ form.errors | default_errors }}</div>
+{% endif %}

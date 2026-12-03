@@ -1,0 +1,123 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Skeleton",
+    "theme_author": "YouCan",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://docs.youcan.shop",
+    "theme_support_url": "https://docs.youcan.shop"
+  },
+  {
+    "name": "t:settings_schema.logo.name",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "t:settings_schema.logo.logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "t:settings_schema.logo.favicon"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "t:settings_schema.colors.background",
+            "default": "#FDFDFC"
+          },
+          {
+            "type": "color",
+            "id": "foreground",
+            "label": "t:settings_schema.colors.foreground",
+            "default": "#21201C"
+          },
+          {
+            "type": "color",
+            "id": "border",
+            "label": "t:settings_schema.colors.border",
+            "default": "#E9E8E6"
+          }
+        ],
+        "role": {
+          "background": "background",
+          "text": "foreground",
+          "primary_button": "foreground",
+          "on_primary_button": "background",
+          "primary_button_border": "foreground",
+          "secondary_button": "background",
+          "on_secondary_button": "foreground",
+          "secondary_button_border": "border",
+          "links": "foreground",
+          "icons": "foreground"
+        }
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.typography.name",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "t:settings_schema.typography.heading_font",
+        "default": "inter_n5"
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "t:settings_schema.typography.body_font",
+        "default": "inter_n4"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.layout.name",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "t:settings_schema.layout.page_width",
+        "min": 1024,
+        "max": 1536,
+        "step": 32,
+        "unit": "px",
+        "default": 1280
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.shopping_flow.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "shopping_flow",
+        "label": "t:settings_schema.shopping_flow.flow",
+        "options": [
+          {
+            "value": "cart",
+            "label": "t:settings_schema.shopping_flow.cart"
+          },
+          {
+            "value": "express_checkout",
+            "label": "t:settings_schema.shopping_flow.express_checkout"
+          }
+        ],
+        "default": "cart"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.shopping_flow.info"
+      }
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+{% comment %}
+  Shown after an order is placed (`/checkout/thankyou`). `order.gatewayType` is the payment
+  method: 1 cash on delivery, 2 Stripe, 3 PayPal, 4 custom, 6 YouCan Pay.
+{% endcomment %}
+
+<div class="page-width stack thank-you">
+  <h1>{{ 'thank_you.title' | t }}</h1>
+  <p>{{ 'thank_you.text' | t }}</p>
+
+  <ul class="stack" role="list">
+    {% for item in order.order_variants %}
+      <li>
+        {{ item.quantity }} × {{ item.name }}
+        {% if item.variations.size > 0 %}
+          <small>({% for variation in item.variations %}{{ variation[1] }}{% unless forloop.last %} / {% endunless %}{% endfor %})</small>
+        {% endif %}
+        - {{ item.price | money }}
+      </li>
+    {% endfor %}
+    {% assign bundle_types = 'single,multi,buyxgety' | split: ',' %}
+    {% for type in bundle_types %}
+      {% for bundle in order.bundles[type] %}
+        <li>{{ bundle.title }} - {{ bundle.total_price | money }}</li>
+      {% endfor %}
+    {% endfor %}
+  </ul>
+
+  <dl class="cart__totals">
+    <dt>{{ 'thank_you.payment_method' | t }}</dt>
+    <dd>
+      {% case order.gatewayType %}
+        {% when '1' %}{{ 'thank_you.cash_on_delivery' | t }}
+        {% when '2' %}Stripe
+        {% when '3' %}PayPal
+        {% when '6' %}YouCan Pay
+        {% else %}{{ 'thank_you.custom_payment' | t }}
+      {% endcase %}
+    </dd>
+    <dt>{{ 'cart.subtotal' | t }}</dt>
+    <dd>{{ order.sub_total | default: 0 | money }}</dd>
+    <dt>{{ 'thank_you.shipping' | t }}</dt>
+    <dd>{% if order.shippingCost == 0 or order.shippingCost == blank %}{{ 'thank_you.free' | t }}{% else %}{{ order.shippingCost | money }}{% endif %}</dd>
+    <dt>{{ 'cart.total' | t }}</dt>
+    <dd>{{ order.total | default: 0 | money }}</dd>
+  </dl>
+
+  <a class="button" href="{{ routes.root_url }}">{{ 'cart.continue_shopping' | t }}</a>
+</div>
+
+{% stylesheet %}
+  .thank-you { max-width: 40rem; padding-block: 3rem; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.thank_you",
+  "templates": ["thankyou"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

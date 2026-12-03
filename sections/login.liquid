@@ -1,0 +1,46 @@
+{% comment %}
+  Login (`/account/login`) and password recovery (`/account/recover`) share this template.
+{% endcomment %}
+
+<div class="page-width stack account">
+  {% if request.url contains '/account/recover' %}
+    <h1>{{ 'account.recover.title' | t }}</h1>
+    {% form 'recover_customer_password', class: 'stack' %}
+      {% if form.posted_successfully %}
+        <p class="alert" role="status">{{ 'account.recover.success' | t }}</p>
+      {% endif %}
+      {% render 'form-errors', form: form %}
+      <label class="field">
+        <span>{{ 'account.email' | t }}</span>
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <button class="button" type="submit">{{ 'account.recover.submit' | t }}</button>
+    {% endform %}
+    <a href="{{ routes.account_login_url }}">{{ 'account.recover.back' | t }}</a>
+  {% else %}
+    <h1>{{ 'account.login.title' | t }}</h1>
+    {% form 'customer_login', class: 'stack' %}
+      {% render 'form-errors', form: form %}
+      <label class="field">
+        <span>{{ 'account.email' | t }}</span>
+        <input type="email" name="email" value="{{ form.email | escape }}" autocomplete="email" required>
+      </label>
+      <label class="field">
+        <span>{{ 'account.password' | t }}</span>
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="button" type="submit">{{ 'account.login.submit' | t }}</button>
+    {% endform %}
+    <a href="{{ routes.account_recover_url }}">{{ 'account.login.forgot' | t }}</a>
+    <a href="{{ routes.account_register_url }}">{{ 'account.login.create' | t }}</a>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.login",
+  "templates": ["customer-login"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

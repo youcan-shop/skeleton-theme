@@ -1,0 +1,39 @@
+{% comment %}
+  Outputs the fonts and the CSS variables set in Theme settings: fonts, page width and one
+  `.color-{id}` class per color scheme. Components only read the `--color-*` variables.
+{% endcomment %}
+
+{%- assign heading_font = settings.heading_font -%}
+{%- assign body_font = settings.body_font -%}
+
+{% unless body_font.system? and heading_font.system? %}
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{% endunless %}
+{% unless request.locale.iso_code == 'ar' or store.store_locale.iso_code == 'ar' %}
+  {% unless body_font.system? %}{{ body_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}{% endunless %}
+  {% unless heading_font.system? or heading_font.family == body_font.family %}{{ heading_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}{% endunless %}
+{% endunless %}
+
+{% style %}
+  {% unless heading_font.system? %}{{ heading_font | font_face: font_display: 'optional' }}{% endunless %}
+  {% unless body_font.system? %}{{ body_font | font_face: font_display: 'optional' }}{% endunless %}
+
+  :root {
+    --font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --font-body-weight: {{ body_font.weight }};
+    --font-body-style: {{ body_font.style }};
+    --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --font-heading-weight: {{ heading_font.weight }};
+    --font-heading-style: {{ heading_font.style }};
+    --page-width: {{ settings.page_width | default: 1280 }}px;
+  }
+
+  {% for scheme in settings.color_schemes %}
+    {% if forloop.first %}:root,{% endif %}
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background }};
+      --color-foreground: {{ scheme.settings.foreground }};
+      --color-border: {{ scheme.settings.border }};
+    }
+  {% endfor %}
+{% endstyle %}

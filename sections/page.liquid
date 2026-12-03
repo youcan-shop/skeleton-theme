@@ -1,0 +1,43 @@
+{% comment %}
+  A store page. Pages created with the "contact" template get the contact form.
+{% endcomment %}
+
+<div class="page-width stack page">
+  <h1>{{ page.name }}</h1>
+  <div class="rte">{{ page.content }}</div>
+
+  {% if page.template == 'contact' %}
+    {% form 'contact', class: 'stack' %}
+      {% if form.posted_successfully %}
+        <p class="alert" role="status">{{ 'contact.success' | t }}</p>
+      {% endif %}
+      {% render 'form-errors', form: form %}
+      <label class="field">
+        <span>{{ 'contact.email' | t }}</span>
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label class="field">
+        <span>{{ 'contact.subject' | t }}</span>
+        <input type="text" name="subject" required>
+      </label>
+      <label class="field">
+        <span>{{ 'contact.message' | t }}</span>
+        <textarea name="message" rows="6" minlength="5" required></textarea>
+      </label>
+      <button class="button" type="submit">{{ 'contact.send' | t }}</button>
+    {% endform %}
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .page { max-width: 48rem; padding-block: 2rem; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.page",
+  "templates": ["page"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

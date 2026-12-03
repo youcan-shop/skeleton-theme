@@ -1,0 +1,51 @@
+<div class="page-width stack account">
+  <a href="{{ routes.account_url }}">{{ 'account.back' | t }}</a>
+  <h1>{{ 'account.addresses' | t }}</h1>
+
+  {% for address in customer.addresses %}
+    <div class="stack address">
+      <address>
+        {% if address.default %}<strong>{{ 'account.address.default' | t }}</strong><br>{% endif %}
+        {{ address.name }}<br>
+        {{ address.address1 }}{% if address.address2 != blank %}, {{ address.address2 }}{% endif %}<br>
+        {{ address.city }}{% if address.province != blank %}, {{ address.province }}{% endif %} {{ address.zip }}<br>
+        {{ address.country }}
+      </address>
+
+      <details>
+        <summary>{{ 'account.address.edit' | t }}</summary>
+        {% form 'customer_address', address, class: 'stack' %}
+          {% render 'form-errors', form: form %}
+          {% render 'address-form', address: address %}
+          <button class="button" type="submit">{{ 'account.save' | t }}</button>
+        {% endform %}
+      </details>
+
+      {% form 'customer_address_remove', address %}
+        <button class="button button--secondary" type="submit">{{ 'cart.remove' | t }}</button>
+      {% endform %}
+    </div>
+  {% endfor %}
+
+  <details>
+    <summary>{{ 'account.address.add' | t }}</summary>
+    {% form 'customer_address', customer.new_address, class: 'stack' %}
+      {% render 'form-errors', form: form %}
+      {% render 'address-form', address: customer.new_address %}
+      <button class="button" type="submit">{{ 'account.save' | t }}</button>
+    {% endform %}
+  </details>
+</div>
+
+{% stylesheet %}
+  .address { padding-block-end: 1.5rem; border-block-end: 1px solid var(--color-border); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.addresses",
+  "templates": ["customer-addresses"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

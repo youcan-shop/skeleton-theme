@@ -1,0 +1,32 @@
+<div class="page-width stack listing">
+  <h1>{{ 'collections.title' | t }}</h1>
+
+  {% paginate collections by 24 cod %}
+    {% if items.size > 0 %}
+      <ul class="grid" role="list">
+        {% for collection in items %}
+          <li>
+            <a class="collection-card" href="{{ collection.url }}">
+              <span class="media-square">
+                {%- render 'image', image: collection.image, alt: '', sizes: '(min-width: 750px) 25vw, 50vw', placeholder: 'collection-1' -%}
+              </span>
+              <span>{{ collection.name }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      {% render 'pagination', current: current, last: last, previous_page: previous_page, next_page: next_page %}
+    {% else %}
+      <p>{{ 'collections.empty' | t }}</p>
+    {% endif %}
+  {% endpaginate %}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.collection_list",
+  "templates": ["list-collections"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,25 @@
+{% comment %}
+  Renders previous / next links for the `paginate` tag. Inside the paginate tag, YouCan exposes
+  `items`, `total`, `current`, `last`, `previous_page` and `next_page`.
+
+  Accepts:
+  - current: {Number} Current page
+  - last: {Number} Last page
+  - previous_page: {String} Previous page URL
+  - next_page: {String} Next page URL
+
+  Usage:
+  {% render 'pagination', current: current, last: last, previous_page: previous_page, next_page: next_page %}
+{% endcomment %}
+
+{% if last > 1 %}
+  <nav class="pagination" aria-label="{{ 'accessibility.pagination' | t }}">
+    {% if current > 1 %}
+      <a href="{{ previous_page }}">{{ 'general.previous' | t }}</a>
+    {% endif %}
+    <span>{{ 'general.page_of' | t | replace: '[current]', current | replace: '[last]', last }}</span>
+    {% if current < last %}
+      <a href="{{ next_page }}">{{ 'general.next' | t }}</a>
+    {% endif %}
+  </nav>
+{% endif %}

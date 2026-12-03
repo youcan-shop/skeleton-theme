@@ -1,0 +1,29 @@
+{% comment %}
+  The <head> content shared by every layout: meta tags, theme styles and scripts.
+{% endcomment %}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+{% render 'meta-tags' %}
+{% if settings.favicon != blank %}
+  <link rel="icon" href="{{ settings.favicon | image_url: width: 96, height: 96, crop: 'center' }}">
+{% endif %}
+
+{% render 'theme-styles' %}
+{{ 'base.css' | asset_url | stylesheet_tag }}
+
+<script>
+  window.theme = {
+    routes: {
+      cart: {{ routes.cart_url | json }},
+    },
+    strings: {
+      soldOut: {{ 'product.sold_out' | t | json }},
+      unavailable: {{ 'product.unavailable' | t | json }},
+      error: {{ 'general.error' | t | json }},
+    },
+  };
+</script>
+<script src="https://unpkg.com/@youcan/js@1.3.0/dist/index.umd.js" defer></script>
+<script src="{{ 'theme.js' | asset_url }}" defer></script>

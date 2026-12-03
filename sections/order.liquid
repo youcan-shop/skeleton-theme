@@ -1,0 +1,44 @@
+<div class="page-width stack account">
+  <a href="{{ routes.account_url }}">{{ 'account.back' | t }}</a>
+  <h1>{{ 'account.order.title' | t | replace: '[name]', order.name }}</h1>
+  <p>{{ order.created_at | date: '%d/%m/%Y' }}</p>
+
+  <ul class="stack" role="list">
+    {% for item in order.order_variants %}
+      <li>
+        <a href="{{ item.url }}">{{ item.name }}</a>
+        {% if item.variations.size > 0 %}
+          <small>({% for variation in item.variations %}{{ variation[1] }}{% unless forloop.last %} / {% endunless %}{% endfor %})</small>
+        {% endif %}
+        - {{ item.price | money }} × {{ item.quantity }}
+      </li>
+    {% endfor %}
+  </ul>
+
+  <dl class="cart__totals">
+    <dt>{{ 'cart.subtotal' | t }}</dt>
+    <dd>{{ order.sub_total | default: 0 | money }}</dd>
+    <dt>{{ 'thank_you.shipping' | t }}</dt>
+    <dd>{% if order.shippingCost == 0 or order.shippingCost == blank %}{{ 'thank_you.free' | t }}{% else %}{{ order.shippingCost | money }}{% endif %}</dd>
+    <dt>{{ 'cart.total' | t }}</dt>
+    <dd>{{ order.total | default: 0 | money }}</dd>
+  </dl>
+
+  {% if order.shipping_address %}
+    <h2>{{ 'account.order.shipping_address' | t }}</h2>
+    <address>
+      {{ order.shipping_address.address1 }}<br>
+      {{ order.shipping_address.city }} {{ order.shipping_address.zip }}<br>
+      {{ order.shipping_address.country }}
+    </address>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.order",
+  "templates": ["customer-order"],
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

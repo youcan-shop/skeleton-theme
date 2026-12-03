@@ -1,0 +1,176 @@
+{
+  "general": {
+    "error": "Something went wrong. Please try again.",
+    "next": "Next",
+    "previous": "Previous",
+    "page_of": "Page [current] of [last]"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "pagination": "Pagination"
+  },
+  "meta": {
+    "404": "Page not found",
+    "cart": "Cart",
+    "customer-account": "Account",
+    "customer-addresses": "Addresses",
+    "customer-login": "Log in",
+    "customer-order": "Order",
+    "customer-register": "Create account",
+    "customer-reset-password": "Reset password",
+    "list-collections": "Collections",
+    "search": "Search",
+    "thankyou": "Thank you",
+    "upsell": "Special offer"
+  },
+  "header": {
+    "menu": "Main menu",
+    "search": "Search",
+    "account": "Account",
+    "login": "Log in",
+    "cart": "Cart",
+    "language": "Language",
+    "change_language": "Change"
+  },
+  "product": {
+    "add_to_cart": "Add to cart",
+    "place_order": "Place order",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "quantity": "Quantity",
+    "placeholder_title": "Product name",
+    "bundles": {
+      "title": "Bundles",
+      "none": "Just this product",
+      "save": "Save [percentage]%",
+      "free": "Free"
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "continue_shopping": "Continue shopping",
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "coupon": "Discount code",
+    "apply": "Apply",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "checkout": "Check out"
+  },
+  "collections": {
+    "title": "Collections",
+    "empty": "No products found."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search products",
+    "submit": "Search",
+    "no_results": "No results for \"[terms]\"."
+  },
+  "contact": {
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send",
+    "success": "Thanks for your message. We'll get back to you soon."
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "The page you're looking for doesn't exist or was moved.",
+    "button": "Back to the homepage"
+  },
+  "thank_you": {
+    "title": "Thank you for your order",
+    "text": "We received your order and will contact you to confirm it.",
+    "payment_method": "Payment method",
+    "cash_on_delivery": "Cash on delivery",
+    "custom_payment": "Custom payment",
+    "shipping": "Shipping",
+    "free": "Free"
+  },
+  "upsell": {
+    "title": "A special offer for you"
+  },
+  "account": {
+    "title": "Account",
+    "back": "Back to account",
+    "email": "Email",
+    "password": "Password",
+    "password_confirmation": "Confirm password",
+    "save": "Save",
+    "logout": "Log out",
+    "orders": "Orders",
+    "no_orders": "You haven't placed any orders yet.",
+    "addresses": "Addresses",
+    "login": {
+      "title": "Log in",
+      "submit": "Log in",
+      "forgot": "Forgot your password?",
+      "create": "Create an account"
+    },
+    "recover": {
+      "title": "Reset your password",
+      "submit": "Send reset link",
+      "success": "We sent you an email with a link to reset your password.",
+      "back": "Back to login"
+    },
+    "register": {
+      "title": "Create an account",
+      "submit": "Create account",
+      "login": "Already have an account? Log in"
+    },
+    "reset": {
+      "title": "Reset password",
+      "submit": "Reset password",
+      "open_email_link": "Open the link from your password reset email to choose a new password."
+    },
+    "order": {
+      "title": "Order [name]",
+      "number": "Order",
+      "date": "Date",
+      "shipping_address": "Shipping address"
+    },
+    "address": {
+      "add": "Add an address",
+      "edit": "Edit",
+      "default": "Default address",
+      "set_default": "Set as default address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "phone": "Phone",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "region": "Region",
+      "country": "Country",
+      "zip": "Postal code"
+    }
+  },
+  "hello_world": {
+    "step_dev": "Preview your changes",
+    "step_edit": "Replace this page",
+    "step_check": "Check for errors",
+    "docs": "Read the docs",
+    "cli": "CLI commands",
+    "visual_label": "Three stacked building bricks: the layout, sections and blocks of a YouCan theme.",
+    "cards": {
+      "architecture": {
+        "title": "Theme architecture",
+        "text": "How layouts, templates, sections, blocks and snippets fit together in a YouCan theme."
+      },
+      "liquid": {
+        "title": "Liquid reference",
+        "text": "Every object, tag and filter you can use, from product and cart to paginate and content_for."
+      },
+      "best_practices": {
+        "title": "Best practices",
+        "text": "Build fast, accessible themes that sellers enjoy customizing in the theme editor."
+      }
+    },
+    "terminal_label": "Commands to get started"
+  },
+  "footer": {
+    "menu": "Footer menu"
+  }
+}

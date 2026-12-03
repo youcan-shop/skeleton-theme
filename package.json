@@ -1,0 +1,16 @@
+{
+  "name": "skeleton-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A minimal YouCan theme to start from",
+  "author": {
+    "name": "YouCan",
+    "url": "https://youcan.shop"
+  },
+  "license": "MIT",
+  "scripts": {
+    "dev": "youcan theme dev",
+    "check": "youcan theme check",
+    "pack": "youcan theme pack"
+  }
+}

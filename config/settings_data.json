@@ -1,0 +1,40 @@
+{
+  "current": {
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#FDFDFC",
+          "foreground": "#21201C",
+          "border": "#E9E8E6"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#111110",
+          "foreground": "#EEEEEC",
+          "border": "#2A2A28"
+        }
+      }
+    }
+  },
+  "presets": {
+    "Default": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FDFDFC",
+            "foreground": "#21201C",
+            "border": "#E9E8E6"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#111110",
+            "foreground": "#EEEEEC",
+            "border": "#2A2A28"
+          }
+        }
+      }
+    }
+  }
+}

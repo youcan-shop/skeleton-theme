@@ -1,0 +1,44 @@
+{% comment %}
+  Groups other blocks in a row or a column. Theme blocks can nest: `content_for 'blocks'`
+  renders the children the seller added.
+{% endcomment %}
+
+<div
+  class="group"
+  data-direction="{{ block.settings.direction }}"
+  style="--gap: {{ block.settings.gap }}px;"
+  {{ block.youcan_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% stylesheet %}
+  .group { display: flex; flex-direction: column; gap: var(--gap, 1rem); }
+  .group[data-direction="row"] { flex-direction: row; flex-wrap: wrap; align-items: center; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.group",
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "settings": [
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "t:settings.direction",
+      "options": [
+        { "value": "column", "label": "t:options.vertical" },
+        { "value": "row", "label": "t:options.horizontal" }
+      ],
+      "default": "column"
+    },
+    { "type": "range", "id": "gap", "label": "t:settings.gap", "min": 0, "max": 64, "step": 4, "unit": "px", "default": 16 }
+  ],
+  "presets": [
+    {
+      "name": "t:names.group",
+      "blocks": [{ "type": "heading" }, { "type": "text" }]
+    }
+  ]
+}
+{% endschema %}

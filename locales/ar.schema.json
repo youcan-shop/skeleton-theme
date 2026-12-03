@@ -1,0 +1,89 @@
+{
+  "names": {
+    "account": "الحساب",
+    "addresses": "العناوين",
+    "button": "زر",
+    "cart": "السلة",
+    "collection": "مجموعة",
+    "collection_list": "قائمة المجموعات",
+    "footer": "التذييل",
+    "group": "مجموعة عناصر",
+    "header": "الرأس",
+    "heading": "عنوان",
+    "image": "صورة",
+    "login": "تسجيل الدخول",
+    "not_found": "الصفحة غير موجودة",
+    "order": "الطلب",
+    "page": "صفحة",
+    "product": "منتج",
+    "register": "التسجيل",
+    "reset_password": "إعادة تعيين كلمة المرور",
+    "search": "البحث",
+    "section": "قسم",
+    "text": "نص",
+    "thank_you": "شكرًا لك",
+    "upsell": "عرض ما بعد الشراء",
+    "hello_world": "Hello world"
+  },
+  "settings": {
+    "alignment": "المحاذاة",
+    "alt_text": "النص البديل",
+    "color_scheme": "نظام الألوان",
+    "direction": "الاتجاه",
+    "gap": "المسافة",
+    "heading": "العنوان",
+    "html_tag": "وسم HTML",
+    "image": "الصورة",
+    "label": "التسمية",
+    "link": "الرابط",
+    "menu": "القائمة",
+    "show_account": "إظهار رابط الحساب",
+    "style": "النمط",
+    "text": "النص",
+    "ratio": "نسبة العرض إلى الارتفاع"
+  },
+  "options": {
+    "center": "الوسط",
+    "horizontal": "أفقي",
+    "primary": "أساسي",
+    "secondary": "ثانوي",
+    "start": "البداية",
+    "vertical": "عمودي",
+    "square": "مربع",
+    "portrait": "عمودي",
+    "landscape": "أفقي",
+    "wide": "عريض"
+  },
+  "info": {
+    "show_account": "يجب تفعيل حسابات العملاء في إعدادات المتجر."
+  },
+  "settings_schema": {
+    "logo": {
+      "name": "الشعار",
+      "logo": "الشعار",
+      "favicon": "أيقونة الموقع"
+    },
+    "colors": {
+      "name": "الألوان",
+      "background": "الخلفية",
+      "foreground": "النص",
+      "border": "الخطوط"
+    },
+    "typography": {
+      "name": "الخطوط",
+      "heading_font": "خط العناوين",
+      "body_font": "خط النص"
+    },
+    "layout": {
+      "name": "التخطيط",
+      "page_width": "عرض الصفحة"
+    },
+    "shopping_flow": {
+      "name": "مسار الشراء",
+      "flow": "صفحة المنتج",
+      "cart": "أضف إلى السلة",
+      "express_checkout": "نموذج الطلب السريع",
+      "info": "يعرض الطلب السريع حقول الطلب الخاصة بالمتجر في صفحة المنتج. يطلب العملاء دون المرور بالسلة."
+    }
+  }
+}
